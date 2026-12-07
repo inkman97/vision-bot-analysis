@@ -26,14 +26,23 @@ A 32-bit ARM binary, statically linked and stripped. That usually means a long a
 ```
 $ go version -m ddfd0ff8...50310f.elf
 ddfd0ff8...50310f.elf: go1.24.0
-	path	Vision/bot
-	mod	Vision/bot	(devel)
-	build	-trimpath
-	build	-tags=netgo,osusergo,withattacks,withsocks
-	build	vcs.revision=5da14f1f8885ccb2e975896778515d9ae37a9a03
+    path    Vision/bot
+    mod     Vision  v0.0.0-20260421144106-5da14f1f8885+dirty
+    build   -buildmode=exe
+    build   -compiler=gc
+    build   -tags=netgo,osusergo,withattacks,withsocks
+    build   -trimpath=true
+    build   CGO_ENABLED=0
+    build   GOARCH=arm
+    build   GOOS=linux
+    build   GOARM=7
+    build   vcs=git
+    build   vcs.revision=5da14f1f8885ccb2e975896778515d9ae37a9a03
+    build   vcs.time=2026-04-21T14:41:06Z
+    build   vcs.modified=true
 ```
 
-So: Go 1.24.0, module `Vision/bot`, built with `-trimpath`, and four build tags that already tell a story. `netgo` and `osusergo` are standard static-build choices. `withattacks` and `withsocks` are the author's own: the attacks and the SOCKS proxy are optional features compiled in on purpose.
+So: Go 1.24.0, main package `Vision/bot` inside module `Vision`, built with `-trimpath`, CGO off, from a **dirty git tree** (`vcs.modified=true`, hence the `+dirty` suffix) on 2026-04-21. The four build tags already tell a story. `netgo` and `osusergo` are standard static-build choices. `withattacks` and `withsocks` are the author's own: the attacks and the SOCKS proxy are optional features compiled in on purpose.
 
 I fed the binary to GoReSym, which walks the `pclntab` and recovers the function names and boundaries. It came back with **6,538 functions**, fully named. That is the whole game: instead of `FUN_002872dc`, the decompiler shows `main.hafnium`.
 
@@ -55,7 +64,7 @@ The naming convention is consistent: Pokémon for the machinery, APT group names
 - `main.blackEnergy` — the command dispatcher.
 - `main.winnti` — the sandbox and anti-analysis checks.
 
-None of this is a real malware family name; it's just the author's sense of humour. The only real identifier in the binary is the module path, `Vision/bot`.
+None of this is a real malware family name; it's just the author's sense of humour. The only real identifier in the binary is the package path, `Vision/bot`, inside module `Vision`.
 
 ## The boot sequence
 
@@ -360,7 +369,7 @@ The rest of the boot sequence is housekeeping: `revilSingleInstance` keeps one c
 |---|---|
 | SHA256 | `ddfd0ff841a67229e5e6afbc413a7fac6041b15b4aac516f67cea7d7dc50310f` |
 | Family | Vision/bot (Go, ARM32) |
-| Build | Go 1.24.0, `GOARM=7`, tags `netgo,osusergo,withattacks,withsocks` |
+| Build | Go 1.24.0, `GOARM=7`, tags `netgo,osusergo,withattacks,withsocks`, built 2026-04-21 from a dirty tree |
 | C2 | `lolololololpopop[.]com:443` |
 | C2 fallback | `103[.]47[.]145[.]224:443` |
 | C2 secret | `PbcUlMFUc9GZyTYf` |
