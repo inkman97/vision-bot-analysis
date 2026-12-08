@@ -410,7 +410,7 @@ The rest of the boot sequence is housekeeping: `revilSingleInstance` keeps one c
 
 ## Conclusion
 
-`Vision/bot` is a competent little Go botnet with an unusually tidy structure. The config is 57 AES-CTR blobs, the C2 string is a second, handmade cipher, and the command channel is a TLS line protocol with a challenge-response at the front. None of it is hard to break, because every layer has to carry its key: the AES key is assembled in `garuda`, the XOR key is derived by `charizard` from constants that are themselves in the binary, and the auth secret is a 16-byte literal at `0x38851e`.
+`Vision/bot` is a competent little Go botnet with an unusually tidy structure, builded from repo https://github.com/Syn2Much/VisionC2. The config is 57 AES-CTR blobs, the C2 string is a second, handmade cipher, and the command channel is a TLS line protocol with a challenge-response at the front. None of it is hard to break, because every layer has to carry its key: the AES key is assembled in `garuda`, the XOR key is derived by `charizard` from constants that are themselves in the binary, and the auth secret is a 16-byte literal at `0x38851e`.
 
 The parts that make it more than a toy are the SOCKS proxy, the relay backconnect and the attack engine — and those are also the parts that are easiest to describe from the code, because they are just `net.Listen`, `net.Dial` and hand-written HTTP. The only thing I didn't do is run the attacks; the static proxy lists are empty in this build, and the attack paths are gated behind `-pu` and the `withattacks` tag.
 
